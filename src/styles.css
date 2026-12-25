@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  font-family: Manrope, sans-serif;
+  font-family: Outfit, sans-serif;
   color: #14232b;
   background: #f7f5f0;
   font-synthesis: none;
@@ -18,7 +18,7 @@
   --sand: #e8ddc9;
   --champagne: #c3a477;
   --gray: #92999d;
-  --display: "Playfair Display", Georgia, serif;
+  --display: "Cormorant Garamond", Georgia, serif;
   --page: min(1240px, calc(100% - 96px));
 }
 
@@ -279,10 +279,7 @@ img { display: block; max-width: 100%; }
 .footer-bottom { display: flex; min-height: 49px; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(255,255,255,.16); color: rgba(255,255,255,.52); font-size: .58rem; }
 .footer-location { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,.72); letter-spacing: .16em; }
 .footer-location i { width: 5px; height: 5px; border-radius: 50%; background: var(--champagne); }
-.photo-attributions { display: flex; flex-wrap: wrap; gap: 7px 15px; padding-top: 14px; color: rgba(255,255,255,.48); font-size: .54rem; line-height: 1.7; }
-.photo-attributions > span:first-child { color: rgba(255,255,255,.7); font-weight: 700; }
-.photo-attributions a { text-decoration: underline; text-decoration-color: rgba(255,255,255,.28); text-underline-offset: 2px; }
-.photo-attributions a:hover { color: var(--champagne); }
+
 .floating-whatsapp { position: fixed; z-index: 15; right: 24px; bottom: 22px; display: flex; min-height: 49px; align-items: center; gap: 9px; padding: 0 15px; color: #fff; background: #16876f; box-shadow: 0 5px 20px rgba(0,0,0,.18); font-size: .64rem; font-weight: 700; transition: background .2s, transform .2s; }
 .floating-whatsapp:hover { transform: translateY(-3px); background: #10745f; }
 .floating-whatsapp svg:last-child { margin-left: 3px; }
@@ -433,4 +430,81 @@ img { display: block; max-width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Editorial type and more comfortable reading sizes */
+.display-heading { font-size: clamp(2.9rem, 4.6vw, 4.7rem); font-weight: 500; letter-spacing: -.025em; }
+.eyebrow { font-size: .72rem; font-weight: 600; letter-spacing: .15em; }
+.button { font-size: .82rem; font-weight: 600; }
+.text-link { font-size: .78rem; font-weight: 600; }
+.primary-nav > a { font-size: .76rem; font-weight: 500; }
+.language-toggle { font-size: .71rem; font-weight: 600; }
+.header-cta { font-size: .74rem; font-weight: 600; }
+.hero-eyebrow { font-size: .74rem; font-weight: 600; letter-spacing: .18em; }
+.hero-copy h1 { font-weight: 500; letter-spacing: -.035em; }
+.hero-copy > p { font-size: 1rem; line-height: 1.8; }
+.hero-text-link { font-size: .79rem; font-weight: 600; }
+.hero-caption, .scroll-cue, .hero-index { font-size: .68rem; letter-spacing: .07em; }
+.section-heading > p, .destination-heading > p { font-size: .85rem; line-height: 1.8; }
+.image-index, .destination-number, .vehicle-photo-label, .vehicle-photo-number { font-size: .7rem; }
+.service-copy p { font-size: .82rem; line-height: 1.75; }
+.destination-copy p { font-size: .77rem; line-height: 1.6; }
+.destination-copy button { font-size: .7rem; font-weight: 600; }
+.destination-note { font-size: .78rem; }
+.vehicle-copy > p { font-size: .9rem; line-height: 1.8; }
+.vehicle-nameplate small, .vehicle-capacity { font-size: .78rem; }
+.about-intro p { font-size: .85rem; line-height: 1.8; }
+.about-intro span { font-size: .74rem; }
+.value-number { font-size: .7rem; }
+.value-row p, .step-item p { font-size: .81rem; line-height: 1.75; }
+.lightbox-caption { font-size: .8rem; }
+.booking-intro > p { font-size: .86rem; line-height: 1.8; }
+.booking-contact-note { font-size: .75rem; }
+.field-label { font-size: .74rem; }
+.field-label small { font-size: .68rem; }
+.form-field input, .form-field select, .form-field textarea { font-size: .78rem; }
+.field-error { font-size: .72rem; }
+.review-heading p, .faq-answer p { font-size: .8rem; line-height: 1.75; }
+.review-list dt, .review-list dd { font-size: .76rem; }
+.faq-item > button { font-size: .86rem; font-weight: 500; }
+.footer-brand p, .footer-column p, .footer-column > a, .footer-contact-link { font-size: .76rem; }
+.footer-column > span { font-size: .7rem; }
+.footer-bottom { font-size: .7rem; }
+.floating-whatsapp { font-size: .74rem; font-weight: 600; }
+
+@media (max-width: 760px) {
+  .display-heading { font-size: clamp(2.8rem, 10vw, 3.8rem); }
+  .eyebrow { font-size: .72rem; letter-spacing: .13em; }
+  .primary-nav > a { font-size: .84rem; }
+  .header-cta { font-size: .78rem; }
+  .hero-copy h1 { font-size: clamp(3.65rem, 14vw, 5.5rem); }
+  .hero-copy > p { font-size: .92rem; }
+  .hero-eyebrow { font-size: .68rem; letter-spacing: .13em; }
+  .hero-text-link, .hero-caption, .scroll-cue { font-size: .65rem; }
+  .section-heading > p, .destination-heading > p { font-size: .82rem; }
+  .service-copy p { font-size: .82rem; }
+  .destination-copy p { font-size: .72rem; line-height: 1.5; }
+  .destination-copy button { font-size: .66rem; line-height: 1.45; }
+  .destination-number { font-size: .59rem; }
+  .destination-note { font-size: .78rem; }
+  .vehicle-copy > p, .about-intro p, .booking-intro > p { font-size: .84rem; }
+  .value-row p, .step-item p { font-size: .78rem; }
+  .value-number { font-size: .62rem; }
+  .step-item p { font-size: .78rem; }
+  .booking-contact-note { font-size: .76rem; }
+  .field-label { font-size: .72rem; }
+  .form-field input, .form-field select, .form-field textarea { font-size: .78rem; }
+  .faq-item > button { font-size: .8rem; }
+  .faq-answer p { font-size: .78rem; }
+  .footer-brand p, .footer-column p, .footer-column > a, .footer-contact-link { font-size: .76rem; }
+  .footer-bottom { font-size: .68rem; }
+  .floating-whatsapp { font-size: .74rem; }
+}
+
+@media (max-width: 390px) {
+  .display-heading { font-size: 2.65rem; }
+  .hero-copy h1 { font-size: 3.45rem; }
+  .destination-copy p { font-size: .7rem; }
+  .destination-copy button { font-size: .63rem; }
+  .destination-number { font-size: .61rem; }
 }

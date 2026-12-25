@@ -12,8 +12,8 @@ export default {
         'soft-gray': '#92999D',
       },
       fontFamily: {
-        display: ['"Playfair Display"', 'serif'],
-        sans: ['Manrope', 'sans-serif'],
+        display: ['"Cormorant Garamond"', 'serif'],
+        sans: ['Outfit', 'sans-serif'],
       },
     },
   },

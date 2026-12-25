@@ -1,6 +1,5 @@
 import { ArrowUpRight, MessageCircle, Phone } from 'lucide-react'
 import { siteConfig } from '../../config/site'
-import { photos } from '../../data/photos'
 import type { Dictionary } from '../../i18n/types'
 
 export default function Footer({ copy }: { copy: Dictionary }) {
@@ -20,7 +19,6 @@ export default function Footer({ copy }: { copy: Dictionary }) {
           </div>
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} {siteConfig.name}. {copy.footer.rights}</span><span className="footer-location"><i />{siteConfig.country.toUpperCase()}</span></div>
-        <div className="photo-attributions"><span>{copy.footer.photoCredits}:</span>{Object.values(photos).map((photo) => <span key={photo.source}><a href={photo.source} target="_blank" rel="noreferrer">{photo.artist}</a>{photo.licenseUrl ? <> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a></> : <> · {photo.license}</>}</span>)}</div>
       </div>
     </footer>
   )

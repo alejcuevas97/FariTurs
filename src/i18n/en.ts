@@ -131,7 +131,7 @@ const en = {
       ['How can I contact FariTurs directly?', 'Message us on WhatsApp or call the contact number listed at the bottom of the page.'],
     ],
   },
-  footer: { description: 'Private tourist transportation to discover Cuba your way.', explore: 'Explore', contact: 'Contact', coverage: 'Across multiple cities and provinces of Cuba', rights: 'All rights reserved.', request: 'Ask about availability and pricing on WhatsApp.', photoCredits: 'Photography credits' },
+  footer: { description: 'Private tourist transportation to discover Cuba your way.', explore: 'Explore', contact: 'Contact', coverage: 'Across multiple cities and provinces of Cuba', rights: 'All rights reserved.', request: 'Ask about availability and pricing on WhatsApp.' },
   whatsapp: { intro: 'Hello, I would like to request a private transfer with FariTurs.', fields: ['Pickup location', 'Destination', 'Date', 'Time', 'Passengers', 'Luggage', 'Type of service', 'Additional information'], closing: 'I would like to know availability and pricing.' },
   seo: {
     title: 'FariTurs — Private transportation in Cuba',

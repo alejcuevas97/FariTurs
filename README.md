@@ -101,7 +101,7 @@ El mensaje se construye automáticamente en español o inglés según el idioma 
 
 ## Fotografía
 
-Las fotografías de destinos proceden de Wikimedia Commons y incluyen créditos y enlaces de licencia en el footer.
+Las fotografías de destinos proceden de Wikimedia Commons. La información de autoría y licencia se conserva en `src/data/photos.ts`.
 
 El sitio no presenta fotografías de otro vehículo como si fueran de la Gacela Dongfeng. Cuando se dispongan de fotografías reales y verificadas del vehículo, pueden añadirse mediante los datos de `src/data/photos.ts`.
 
