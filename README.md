@@ -58,7 +58,7 @@ Los datos comerciales principales están centralizados en `src/config/site.ts`:
 
 ### Dominio público
 
-Cuando se conozca el dominio definitivo, puede configurarse durante el build:
+El dominio de producción configurado es `https://fariturs.pages.dev`. Para usar un dominio propio, configura `VITE_SITE_URL` en el entorno de build:
 
 ```bash
 VITE_SITE_URL=https://www.tudominio.com npm run build
@@ -74,19 +74,28 @@ npm run build
 Esta variable permite generar automáticamente:
 
 - `robots.txt` con la URL del sitemap.
-- `sitemap.xml` con el dominio configurado.
-- Canonical URLs y metadatos Open Graph en la aplicación.
+- `sitemap.xml` con las versiones en español e inglés y sus alternates `hreflang`.
+- Canonicals, `hreflang`, Open Graph, Twitter Cards y datos estructurados con el dominio configurado.
 
-Sin esta variable, el build continúa funcionando, pero no genera `sitemap.xml` ni fija un dominio público inventado.
+El dominio conocido se utiliza como valor predeterminado. Si se cambia, actualiza también `VITE_SITE_URL` antes de desplegar.
+
+Para Google Search Console, copia `.env.example` a `.env` en local o define las variables en el panel del proveedor:
+
+```text
+VITE_SITE_URL=https://fariturs.pages.dev
+VITE_GOOGLE_SITE_VERIFICATION=pega_aqui_el_codigo_real_de_google
+```
+
+El valor de `VITE_GOOGLE_SITE_VERIFICATION` debe ser el contenido de la metaetiqueta que entrega Search Console. No publiques un código inventado.
 
 ## Idiomas
 
-El español es el idioma predeterminado. Las traducciones se encuentran en:
+El español es el idioma predeterminado y está disponible en `/`. La versión en inglés tiene URL propia en `/en/`. Ambas rutas tienen metadatos, canonical, `hreflang`, contenido y datos estructurados independientes. El selector de idioma navega entre esas URLs:
 
 - `src/i18n/es.ts`
 - `src/i18n/en.ts`
 
-El idioma seleccionado se conserva en `localStorage` y actualiza los metadatos, el contenido y los mensajes de WhatsApp.
+El idioma queda definido por la URL y se conserva al compartir o recargar la página. Los mensajes de WhatsApp también respetan el idioma activo.
 
 ## Solicitudes de viaje
 
@@ -149,4 +158,16 @@ src/
 
 ## SEO y accesibilidad
 
-Incluye metadatos bilingües, Open Graph, datos estructurados, encabezados semánticos, navegación por teclado, controles táctiles, imágenes con texto alternativo y opción de reducir movimiento.
+Incluye metadatos específicos por idioma, canonical, `hreflang`, Open Graph, Twitter Cards, sitemap bilingüe, `robots.txt`, datos estructurados Schema.org y un favicon SVG. La web usa encabezados semánticos, navegación por teclado, textos alternativos, carga diferida para imágenes secundarias y prioridad de carga para la imagen principal.
+
+### Google Search Console
+
+1. Añade `https://fariturs.pages.dev/` como propiedad de prefijo de URL, o verifica el dominio mediante DNS si usas un dominio propio.
+2. Si eliges la verificación por metaetiqueta, copia el código proporcionado en `VITE_GOOGLE_SITE_VERIFICATION` dentro del entorno de build y vuelve a desplegar.
+3. Envía `https://fariturs.pages.dev/sitemap.xml` en la sección **Sitemaps**.
+4. Usa **Inspección de URLs** para revisar `/` y `/en/`, comprobar la canonical seleccionada por Google y solicitar indexación.
+5. Revisa periódicamente indexación, Core Web Vitals y problemas de datos estructurados.
+
+Las páginas indexables creadas son la portada en español (`/`) y la portada en inglés (`/en/`). No se generan páginas independientes ni vacías para cada destino. Los destinos publicados se presentan como lugares para solicitar; no representan oficinas, y la disponibilidad se confirma para cada viaje.
+
+El SEO técnico prepara el sitio para el rastreo, pero no garantiza posiciones. La indexación, la autoridad y el rendimiento dependen también de la configuración externa, los enlaces y la experiencia real de los visitantes.

@@ -17,7 +17,7 @@ type SectionsProps = {
 export function Hero({ copy, onPlan }: Pick<SectionsProps, 'copy' | 'onPlan'>) {
   return (
     <section className="hero-section" id="home">
-      <img className="hero-image" src={imageUrl(photos.havana.src, 2000)} srcSet={imageSrcSet(photos.havana.src)} sizes="100vw" alt={copy.hero.imageAlt} />
+      <img className="hero-image" src={imageUrl(photos.havana.src, 2000)} srcSet={imageSrcSet(photos.havana.src)} sizes="100vw" alt={copy.hero.imageAlt} fetchPriority="high" decoding="async" />
       <div className="hero-shade" />
       <div className="hero-content page-width">
         <motion.div className="hero-copy" initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.2 }}>
@@ -81,7 +81,7 @@ export function DestinationsSection({ copy, onPlan }: Pick<SectionsProps, 'copy'
         <div className="destination-mosaic">
           {destinations.map((destination, index) => (
             <motion.article className={`destination-item ${destination.shape}`} key={destination.name} {...reveal}>
-              <img src={imageUrl(destination.photo.src, 900)} srcSet={imageSrcSet(destination.photo.src)} sizes="(max-width: 760px) 50vw, 40vw" alt={destination.name} loading="lazy" decoding="async" />
+              <img src={imageUrl(destination.photo.src, 900)} srcSet={imageSrcSet(destination.photo.src)} sizes="(max-width: 760px) 50vw, 40vw" alt={`${destination.name}, Cuba`} loading="lazy" decoding="async" />
               <div className="destination-overlay" />
               <div className="destination-copy">
                 <span className="destination-number">0{index + 1} / CUBA</span>

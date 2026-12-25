@@ -19,6 +19,6 @@ export const siteConfig = {
   operatingArea: 'Multiple cities and provinces',
 } as const
 
-export const siteUrl = import.meta.env.VITE_SITE_URL?.replace(/\/+$/, '')
+export const siteUrl = (import.meta.env.VITE_SITE_URL || 'https://fariturs.pages.dev').replace(/\/+$/, '')
 
 export type Language = (typeof siteConfig.languages)[number]
