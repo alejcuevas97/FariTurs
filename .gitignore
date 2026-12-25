@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime and caches
+.vite/
+.cache/
+*.tsbuildinfo
+node_modules/.tmp/
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Deployment and platform files
+.vercel/
+.netlify/
+.wrangler/
+
+# Local test and coverage output
+coverage/
+playwright-report/
+test-results/
