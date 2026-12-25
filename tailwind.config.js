@@ -13,7 +13,7 @@ export default {
       },
       fontFamily: {
         display: ['"Cormorant Garamond"', 'serif'],
-        sans: ['Outfit', 'sans-serif'],
+        sans: ['Poppins', 'sans-serif'],
       },
     },
   },
