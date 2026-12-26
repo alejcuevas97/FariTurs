@@ -61,13 +61,13 @@ export default function Hero({ copy, onPlan }: HeroProps) {
           <motion.img
             className="hero-image"
             key={slide.id}
-            src={imageUrl(slide.photo.src, 2000)}
-            srcSet={imageSrcSet(slide.photo.src)}
+            src={slide.image?.src ?? imageUrl(slide.photo.src, 2000)}
+            srcSet={slide.image?.srcSet ?? imageSrcSet(slide.photo.src)}
             sizes="100vw"
             alt=""
             loading={activeIndex === 0 ? 'eager' : 'lazy'}
             decoding="async"
-            initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 1.035 }}
+            initial={activeIndex === 0 ? false : { opacity: 0, scale: prefersReducedMotion ? 1 : 1.035 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.85, ease: 'easeInOut' }}

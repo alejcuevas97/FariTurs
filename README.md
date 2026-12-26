@@ -114,7 +114,7 @@ El mensaje se construye automáticamente en español o inglés según el idioma 
 
 ## Fotografía
 
-Las fotografías de destinos proceden de Wikimedia Commons y se reutilizan en el carrusel de portada. La información de autoría y licencia se conserva en `src/data/photos.ts`.
+Las fotografías de destinos proceden de Wikimedia Commons. La imagen principal del carrusel se sirve localmente en variantes responsive para priorizar la carga; su autoría, licencia y fuente se conservan en `src/data/photos.ts`. Las demás imágenes usan miniaturas adaptadas a la pantalla y carga diferida.
 
 El sitio presenta una fotografía de referencia de Transtur únicamente para identificar el tipo de Dongfeng Yufeng V9+. No se presenta como si fuera el vehículo de FariTurs.
 

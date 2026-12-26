@@ -30,7 +30,7 @@ export function ServicesSection({ copy, onPlan }: Pick<SectionsProps, 'copy' | '
             return (
               <motion.article className={`service-item service-item-${index + 1}`} key={service.id} {...reveal}>
                 <button className="image-button service-image-wrap" type="button" onClick={() => onPlan(undefined, [0, 1, 2, 4][index])} aria-label={text.cta}>
-                  <img src={imageUrl(service.photo.src, 1000)} srcSet={imageSrcSet(service.photo.src)} sizes="(max-width: 760px) 100vw, 40vw" alt={copy.services.imageAlts[index]} loading="lazy" decoding="async" style={{ objectPosition: service.imagePosition }} />
+                  <img src={imageUrl(service.photo.src, 1000)} srcSet={imageSrcSet(service.photo.src)} sizes={index === 0 || index === 3 ? '(max-width: 760px) 100vw, 40vw' : '(max-width: 760px) 50vw, 28vw'} alt={copy.services.imageAlts[index]} loading="lazy" decoding="async" style={{ objectPosition: service.imagePosition }} />
                   <span className="image-index">0{index + 1}</span>
                   <span className="image-arrow"><ArrowUpRight size={19} /></span>
                 </button>
