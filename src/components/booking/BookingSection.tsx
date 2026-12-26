@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Check, MapPin, MessageCircle } from 'lucide-reac
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { siteConfig, type Language } from '../../config/site'
+import { trackEvent } from '../../lib/analytics'
 import type { Dictionary } from '../../i18n/types'
 type FormValues = {
   pickup: string
@@ -54,7 +55,14 @@ export default function BookingSection({ language, copy, initialDestination, ini
       additional: '',
     })
   }, [initialDestination, initialServiceIndex, requestRevision, reset])
-  const onSubmit = handleSubmit((values) => setReview(values))
+  const onSubmit = handleSubmit((values) => {
+    trackEvent('trip_request_reviewed', {
+      language,
+      passengers: Number(values.passengers),
+      service_index: Number(values.service),
+    })
+    setReview(values)
+  })
   const selectedLuggage = watch('luggage')
   const selectedService = watch('service')
   const labels = copy.booking.fields
@@ -78,6 +86,12 @@ export default function BookingSection({ language, copy, initialDestination, ini
       '',
       copy.whatsapp.closing,
     ].join('\n')
+    trackEvent('whatsapp_request_sent', {
+      language,
+      passengers: Number(review.passengers),
+      service_index: Number(review.service),
+      placement: 'booking_form',
+    })
     window.open(`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
   }
 

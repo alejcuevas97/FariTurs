@@ -1,6 +1,7 @@
 import { ArrowUpRight, MessageCircle, Phone } from 'lucide-react'
 import { siteConfig } from '../../config/site'
 import type { Dictionary } from '../../i18n/types'
+import { trackEvent } from '../../lib/analytics'
 
 export default function Footer({ copy }: { copy: Dictionary }) {
   return (
@@ -14,8 +15,8 @@ export default function Footer({ copy }: { copy: Dictionary }) {
           <div className="footer-column"><span>{copy.footer.explore}</span><a href="#services">{copy.nav.services}</a><a href="#destinations">{copy.nav.destinations}</a><a href="#vehicle">{copy.nav.vehicle}</a></div>
           <div className="footer-column"><span>{copy.footer.contact}</span><p>{copy.footer.coverage}</p><p>{copy.footer.request}</p></div>
           <div className="footer-contact">
-            <a className="footer-contact-link" href={siteConfig.contact.whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={17} />{copy.common.whatsapp}<ArrowUpRight size={14} /></a>
-            <a className="footer-contact-link" href={`tel:${siteConfig.contact.whatsapp}`}><Phone size={17} />{siteConfig.contact.whatsapp}<ArrowUpRight size={14} /></a>
+            <a className="footer-contact-link" href={siteConfig.contact.whatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent('whatsapp_click', { placement: 'footer' })}><MessageCircle size={17} />{copy.common.whatsapp}<ArrowUpRight size={14} /></a>
+            <a className="footer-contact-link" href={`tel:${siteConfig.contact.whatsapp}`} onClick={() => trackEvent('phone_click', { placement: 'footer' })}><Phone size={17} />{siteConfig.contact.whatsapp}<ArrowUpRight size={14} /></a>
           </div>
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} {siteConfig.name}. {copy.footer.rights}</span><span className="footer-location"><i />{siteConfig.country.toUpperCase()}</span></div>

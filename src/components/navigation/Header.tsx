@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { siteConfig, type Language } from '../../config/site'
 import type { Dictionary } from '../../i18n/types'
+import { trackEvent } from '../../lib/analytics'
 
 type HeaderProps = {
   language: Language
@@ -45,9 +46,9 @@ export default function Header({ language, copy }: HeaderProps) {
 function LanguageToggle({ language }: { language: Language }) {
   return (
     <nav className="language-toggle" aria-label={language === 'es' ? 'Seleccionar idioma' : 'Select language'}>
-      <a href="/" aria-current={language === 'es' ? 'page' : undefined}>ES</a>
+      <a href="/" aria-current={language === 'es' ? 'page' : undefined} onClick={() => trackEvent('language_change', { language: 'es' })}>ES</a>
       <span aria-hidden="true">/</span>
-      <a href="/en/" aria-current={language === 'en' ? 'page' : undefined}>EN</a>
+      <a href="/en/" aria-current={language === 'en' ? 'page' : undefined} onClick={() => trackEvent('language_change', { language: 'en' })}>EN</a>
     </nav>
   )
 }

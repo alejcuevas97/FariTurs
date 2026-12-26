@@ -9,6 +9,7 @@ import { siteConfig, siteUrl, type Language } from './config/site'
 import en from './i18n/en'
 import es from './i18n/es'
 import type { Dictionary } from './i18n/types'
+import { initAnalytics, trackEvent } from './lib/analytics'
 import { syncSeoMetadata } from './lib/seo'
 
 type PlanRequest = { destination: string; serviceIndex: number | null; revision: number }
@@ -38,10 +39,16 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    initAnalytics()
     syncSeoMetadata(language, copy.seo, siteUrl)
   }, [copy, language])
 
   const startPlan = useCallback((destination = '', serviceIndex: number | null = null) => {
+    trackEvent('begin_trip_request', {
+      language,
+      destination: destination || 'not_selected',
+      service_index: serviceIndex ?? 'not_selected',
+    })
     setPlanRequest((current) => ({ destination, serviceIndex, revision: current.revision + 1 }))
     document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [])
@@ -69,7 +76,7 @@ export default function App() {
         <FAQSection copy={copy} language={language} />
       </main>
       <Footer copy={copy} />
-      {!bookingVisible && <a className="floating-whatsapp" href={siteConfig.contact.whatsappUrl} target="_blank" rel="noreferrer" aria-label={copy.common.whatsapp}>
+      {!bookingVisible && <a className="floating-whatsapp" href={siteConfig.contact.whatsappUrl} target="_blank" rel="noreferrer" aria-label={copy.common.whatsapp} onClick={() => trackEvent('whatsapp_click', { language, placement: 'floating' })}>
         <MessageCircle size={20} /><span>{copy.common.whatsapp}</span><ArrowUpRight size={14} />
       </a>}
       <Lightbox image={lightboxImage} onClose={() => setLightboxImage(null)} closeLabel={copy.common.close} />
