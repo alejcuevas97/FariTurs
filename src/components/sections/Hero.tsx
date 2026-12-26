@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { heroSlides } from '../../data/heroSlides'
 import { imageSrcSet, imageUrl } from '../../lib/images'
@@ -14,7 +14,6 @@ const autoplayDelay = 7000
 
 export default function Hero({ copy, onPlan }: HeroProps) {
   const [activeIndex, setActiveIndex] = useState(0)
-  const [isPaused, setIsPaused] = useState(false)
   const [isFocused, setIsFocused] = useState(false)
   const [isDocumentVisible, setIsDocumentVisible] = useState(!document.hidden)
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -37,15 +36,12 @@ export default function Hero({ copy, onPlan }: HeroProps) {
   }, [])
 
   useEffect(() => {
-    if (isPaused || isFocused || !isDocumentVisible || prefersReducedMotion) return
+    if (isFocused || !isDocumentVisible || prefersReducedMotion) return
     const timer = window.setInterval(() => {
       setActiveIndex((index) => (index + 1) % heroSlides.length)
     }, autoplayDelay)
     return () => window.clearInterval(timer)
-  }, [isDocumentVisible, isFocused, isPaused, prefersReducedMotion])
-
-  const showPrevious = () => setActiveIndex((index) => (index - 1 + heroSlides.length) % heroSlides.length)
-  const showNext = () => setActiveIndex((index) => (index + 1) % heroSlides.length)
+  }, [isDocumentVisible, isFocused, prefersReducedMotion])
 
   return (
     <section
@@ -92,36 +88,15 @@ export default function Hero({ copy, onPlan }: HeroProps) {
         </motion.div>
       </div>
       <a className="scroll-cue" href="#services"><span>{copy.hero.scroll}</span><ArrowDown size={16} /></a>
-      <div className="hero-carousel-controls" role="group" aria-label={copy.hero.carouselControls}>
-        <span className="hero-carousel-count" aria-hidden="true">{String(activeIndex + 1).padStart(2, '0')} <i>/</i> {String(heroSlides.length).padStart(2, '0')}</span>
-        <div className="hero-carousel-progress" aria-hidden="true">
+      <div className="hero-carousel-controls" aria-hidden="true">
+        <span className="hero-carousel-count">{String(activeIndex + 1).padStart(2, '0')} <i>/</i> {String(heroSlides.length).padStart(2, '0')}</span>
+        <div className="hero-carousel-progress">
           {heroSlides.map((item, index) => (
             <span className={`hero-progress-segment${activeIndex === index ? ' is-active' : ''}`} key={item.id}>
-              {activeIndex === index && !isPaused && !isFocused && !prefersReducedMotion && <span key={activeIndex} style={{ animationDuration: `${autoplayDelay}ms` }} />}
+              {activeIndex === index && !isFocused && !prefersReducedMotion && <span key={activeIndex} style={{ animationDuration: `${autoplayDelay}ms` }} />}
             </span>
           ))}
         </div>
-        <button type="button" className="hero-carousel-button" onClick={showPrevious} aria-label={copy.hero.previousSlide}>
-          <ChevronLeft size={18} />
-        </button>
-        <button
-          type="button"
-          className="hero-carousel-button"
-          onClick={() => {
-            if (isPaused) {
-              setIsPaused(false)
-              setIsFocused(false)
-            } else {
-              setIsPaused(true)
-            }
-          }}
-          aria-label={isPaused ? copy.hero.playSlides : copy.hero.pauseSlides}
-        >
-          {isPaused ? <Play size={15} /> : <Pause size={15} />}
-        </button>
-        <button type="button" className="hero-carousel-button" onClick={showNext} aria-label={copy.hero.nextSlide}>
-          <ChevronRight size={18} />
-        </button>
       </div>
     </section>
   )
