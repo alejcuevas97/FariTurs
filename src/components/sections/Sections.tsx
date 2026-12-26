@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, CarFront, Compass, Map, MessageCir
 import { destinations } from '../../data/destinations'
 import { photos } from '../../data/photos'
 import { services } from '../../data/services'
+import { vehiclePhotos } from '../../data/vehicle'
 import { siteConfig, type Language } from '../../config/site'
 import { imageSrcSet, imageUrl } from '../../lib/images'
 import type { Dictionary } from '../../i18n/types'
@@ -98,28 +99,27 @@ export function DestinationsSection({ copy, onPlan }: Pick<SectionsProps, 'copy'
   )
 }
 
-export function VehicleSection({ copy, onPlan, language }: Pick<SectionsProps, 'copy' | 'onPlan'> & { language: Language }) {
+export function VehicleSection({ copy, onPlan, onImageOpen, language }: Pick<SectionsProps, 'copy' | 'onPlan' | 'onImageOpen'> & { language: Language }) {
   const vehicleName = getVehicleName(language)
-  const [activeVehicleImage, setActiveVehicleImage] = useState<'exterior' | 'interior'>('exterior')
-  const exteriorImage = '/dongfeng-yufeng-v9-transtur-reference.jpg'
-  const interiorImage = '/dongfeng-yufeng-v9-interior.jpg'
-  const mainVehicleImage = activeVehicleImage === 'exterior' ? exteriorImage : interiorImage
   return (
     <section className="vehicle-section section-pad" id="vehicle">
       <div className="vehicle-layout page-width">
         <motion.div className="vehicle-gallery" {...reveal}>
-          <img className="vehicle-gallery-main" src={mainVehicleImage} sizes="(max-width: 760px) 100vw, 50vw" alt={formatVehicleText(copy.vehicle.imageAlt, language)} loading="eager" decoding="async" />
-          <div className="vehicle-gallery-thumbs" aria-label={copy.vehicle.imageNote}>
-            <button className={`vehicle-thumb${activeVehicleImage === 'exterior' ? ' is-active' : ''}`} type="button" onClick={() => setActiveVehicleImage('exterior')} aria-label={language === 'es' ? 'Ver exterior' : 'View exterior'}>
-              <img src={exteriorImage} alt="" loading="lazy" decoding="async" />
-              <span>{language === 'es' ? 'Exterior' : 'Exterior'}</span>
-            </button>
-            <button className={`vehicle-thumb${activeVehicleImage === 'interior' ? ' is-active' : ''}`} type="button" onClick={() => setActiveVehicleImage('interior')} aria-label={language === 'es' ? 'Ver interior' : 'View interior'}>
-              <img src={interiorImage} alt="" loading="lazy" decoding="async" />
-              <span>{language === 'es' ? 'Interior' : 'Interior'}</span>
-            </button>
+          <div className="vehicle-gallery-grid" role="group" aria-label={copy.vehicle.imageNote}>
+            {vehiclePhotos.map((photo) => (
+              <button
+                className={`vehicle-photo vehicle-photo-${photo.layout}`}
+                type="button"
+                key={photo.src}
+                onClick={() => onImageOpen(photo.src, photo.alt[language])}
+                aria-label={photo.alt[language]}
+              >
+                <img src={photo.src} alt="" loading="lazy" decoding="async" />
+                <span>{photo.label[language]}</span>
+              </button>
+            ))}
           </div>
-          <span className="vehicle-photo-label">{copy.vehicle.imageNote}</span>
+          <span className="vehicle-photo-label">{formatVehicleText(copy.vehicle.imageNote, language)}</span>
         </motion.div>
         <motion.div className="vehicle-copy" {...reveal}>
           <span className="eyebrow eyebrow-light">{formatVehicleText(copy.vehicle.eyebrow, language)}</span>

@@ -54,7 +54,7 @@ export default function App() {
         <Hero copy={copy} onPlan={() => startPlan()} />
         <ServicesSection copy={copy} onPlan={startPlan} />
         <DestinationsSection copy={copy} onPlan={startPlan} />
-        <VehicleSection copy={copy} onPlan={startPlan} language={language} />
+        <VehicleSection copy={copy} onPlan={startPlan} onImageOpen={showImage} language={language} />
         <AboutSection copy={copy} />
         <StepsSection copy={copy} />
         <GallerySection copy={copy} onImageOpen={showImage} />

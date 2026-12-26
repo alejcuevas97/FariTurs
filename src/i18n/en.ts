@@ -50,8 +50,8 @@ const en = {
     name: '{{vehicleName}}',
     capacity: 'Up to {{capacity}} passengers',
     service: 'Private transportation',
-    imageNote: 'Exterior and interior of the Dongfeng Yufeng V9+ model.',
-    imageAlt: 'Exterior and interior views of the Dongfeng Yufeng V9+ model',
+    imageNote: 'Exterior, cabin, seats and driver area of the Dongfeng Yufeng V9+.',
+    imageAlt: 'Exterior and interior views of the Dongfeng Yufeng V9+',
     request: 'Check availability',
   },
   about: {

@@ -58,6 +58,8 @@ Los datos comerciales principales están centralizados en `src/config/site.ts`:
 
 La referencia visual aportada corresponde a un Dongfeng Yufeng V9+ operado por Transtur y observado por En ruta por Cuba en Holguín. La fotografía se usa únicamente como referencia visual del tipo de vehículo y no afirma que sea la unidad de FariTurs.
 
+La galería interior usa tres vistas del Dongfeng Yufeng V9+ 2024 publicadas en [AutoHome: asientos](https://www.autohome.com.cn/cars/imgs-2839-1017629-3-x/0.html) y [AutoHome: interior](https://www.autohome.com.cn/cars/imgs-2839-1017629-10-x/0.html). El sitio conserva la atribución a sus fuentes.
+
 ### Dominio público
 
 El dominio de producción configurado es `https://fariturs.pages.dev`. Para usar un dominio propio, configura `VITE_SITE_URL` en el entorno de build:
