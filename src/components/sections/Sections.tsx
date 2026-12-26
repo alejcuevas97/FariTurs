@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowDown, ArrowRight, ArrowUpRight, CarFront, Compass, Map, MessageCircle, Users, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, CarFront, Compass, Map, MessageCircle, Users, X } from 'lucide-react'
 import { destinations } from '../../data/destinations'
 import { photos } from '../../data/photos'
 import { services } from '../../data/services'
@@ -13,29 +13,6 @@ type SectionsProps = {
   copy: Dictionary
   onPlan: (destination?: string, serviceIndex?: number) => void
   onImageOpen: (src: string, alt: string) => void
-}
-
-export function Hero({ copy, onPlan }: Pick<SectionsProps, 'copy' | 'onPlan'>) {
-  return (
-    <section className="hero-section" id="home">
-      <img className="hero-image" src={imageUrl(photos.havana.src, 2000)} srcSet={imageSrcSet(photos.havana.src)} sizes="100vw" alt={copy.hero.imageAlt} fetchPriority="high" decoding="async" />
-      <div className="hero-shade" />
-      <div className="hero-content page-width">
-        <motion.div className="hero-copy" initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.2 }}>
-          <span className="hero-eyebrow"><span />{copy.hero.eyebrow}</span>
-          <h1>{copy.hero.title}</h1>
-          <p>{copy.hero.description}</p>
-          <div className="hero-actions">
-            <button className="button button-gold" type="button" onClick={() => onPlan()}>{copy.hero.book}<ArrowUpRight size={17} /></button>
-            <a className="hero-text-link" href="#destinations">{copy.hero.explore}<ArrowRight size={16} /></a>
-          </div>
-        </motion.div>
-        <div className="hero-caption"><span>{copy.hero.location}</span><span className="hero-caption-line" /></div>
-      </div>
-      <a className="scroll-cue" href="#services"><span>{copy.hero.scroll}</span><ArrowDown size={16} /></a>
-      <div className="hero-index" aria-hidden="true">01 <span>/</span> 04</div>
-    </section>
-  )
 }
 
 export function ServicesSection({ copy, onPlan }: Pick<SectionsProps, 'copy' | 'onPlan'>) {
