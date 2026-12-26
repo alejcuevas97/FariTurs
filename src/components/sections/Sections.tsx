@@ -4,7 +4,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, CarFront, Compass, Map, MessageCir
 import { destinations } from '../../data/destinations'
 import { photos } from '../../data/photos'
 import { services } from '../../data/services'
-import { siteConfig } from '../../config/site'
+import { siteConfig, type Language } from '../../config/site'
 import { imageSrcSet, imageUrl } from '../../lib/images'
 import type { Dictionary } from '../../i18n/types'
 
@@ -98,20 +98,34 @@ export function DestinationsSection({ copy, onPlan }: Pick<SectionsProps, 'copy'
   )
 }
 
-export function VehicleSection({ copy, onPlan, language }: Pick<SectionsProps, 'copy' | 'onPlan'> & { language: 'es' | 'en' }) {
+export function VehicleSection({ copy, onPlan, language }: Pick<SectionsProps, 'copy' | 'onPlan'> & { language: Language }) {
+  const vehicleName = getVehicleName(language)
+  const [activeVehicleImage, setActiveVehicleImage] = useState<'exterior' | 'interior'>('exterior')
+  const exteriorImage = '/dongfeng-yufeng-v9-transtur-reference.jpg'
+  const interiorImage = '/dongfeng-yufeng-v9-interior.jpg'
+  const mainVehicleImage = activeVehicleImage === 'exterior' ? exteriorImage : interiorImage
   return (
     <section className="vehicle-section section-pad" id="vehicle">
       <div className="vehicle-layout page-width">
-        <motion.div className="vehicle-photo" {...reveal}>
-          <img src={imageUrl(photos.havana.src, 1300)} srcSet={imageSrcSet(photos.havana.src)} sizes="(max-width: 760px) 100vw, 50vw" alt={copy.vehicle.imageAlt} loading="lazy" decoding="async" />
+        <motion.div className="vehicle-gallery" {...reveal}>
+          <img className="vehicle-gallery-main" src={mainVehicleImage} sizes="(max-width: 760px) 100vw, 50vw" alt={formatVehicleText(copy.vehicle.imageAlt, language)} loading="eager" decoding="async" />
+          <div className="vehicle-gallery-thumbs" aria-label={copy.vehicle.imageNote}>
+            <button className={`vehicle-thumb${activeVehicleImage === 'exterior' ? ' is-active' : ''}`} type="button" onClick={() => setActiveVehicleImage('exterior')} aria-label={language === 'es' ? 'Ver exterior' : 'View exterior'}>
+              <img src={exteriorImage} alt="" loading="lazy" decoding="async" />
+              <span>{language === 'es' ? 'Exterior' : 'Exterior'}</span>
+            </button>
+            <button className={`vehicle-thumb${activeVehicleImage === 'interior' ? ' is-active' : ''}`} type="button" onClick={() => setActiveVehicleImage('interior')} aria-label={language === 'es' ? 'Ver interior' : 'View interior'}>
+              <img src={interiorImage} alt="" loading="lazy" decoding="async" />
+              <span>{language === 'es' ? 'Interior' : 'Interior'}</span>
+            </button>
+          </div>
           <span className="vehicle-photo-label">{copy.vehicle.imageNote}</span>
-          <span className="vehicle-photo-number">F / 01</span>
         </motion.div>
         <motion.div className="vehicle-copy" {...reveal}>
-          <span className="eyebrow eyebrow-light">{copy.vehicle.eyebrow}</span>
+          <span className="eyebrow eyebrow-light">{formatVehicleText(copy.vehicle.eyebrow, language)}</span>
           <h2 className="display-heading">{copy.vehicle.title}</h2>
-          <p>{copy.vehicle.description}</p>
-          <div className="vehicle-nameplate"><span>F</span><div><strong>{language === 'es' ? `${siteConfig.vehicle.model} ${siteConfig.vehicle.brand}` : `${siteConfig.vehicle.brand} ${siteConfig.vehicle.model}`}</strong><small>{copy.vehicle.service}</small></div></div>
+          <p>{formatVehicleText(copy.vehicle.description, language)}</p>
+          <div className="vehicle-nameplate"><span>F</span><div><strong>{vehicleName}</strong><small>{copy.vehicle.service}</small></div></div>
           <div className="vehicle-capacity"><Users size={18} /><span>{copy.vehicle.capacity.replace('{{capacity}}', String(siteConfig.vehicle.capacity))}</span></div>
           <button className="button button-gold" type="button" onClick={() => onPlan(undefined, 4)}>{copy.vehicle.request}<ArrowRight size={17} /></button>
           <div className="vehicle-watermark" aria-hidden="true">10</div>
@@ -182,7 +196,7 @@ export function GallerySection({ copy, onImageOpen }: Pick<SectionsProps, 'copy'
   )
 }
 
-export function FAQSection({ copy }: Pick<SectionsProps, 'copy'>) {
+export function FAQSection({ copy, language }: Pick<SectionsProps, 'copy'> & { language: Language }) {
   const [active, setActive] = useState<number | null>(0)
   return (
     <section className="faq-section section-pad">
@@ -190,7 +204,7 @@ export function FAQSection({ copy }: Pick<SectionsProps, 'copy'>) {
         <div className="faq-heading"><span className="eyebrow">{copy.faq.eyebrow}</span><h2 className="display-heading">{copy.faq.title}</h2></div>
         <div className="faq-list">
           {copy.faq.items.map(([question, rawAnswer], index) => {
-            const answer = rawAnswer.replace('{{capacity}}', String(siteConfig.vehicle.capacity))
+            const answer = formatVehicleText(rawAnswer, language)
             return (
             <article className={`faq-item${active === index ? ' is-active' : ''}`} key={question}>
               <button type="button" aria-expanded={active === index} onClick={() => setActive(active === index ? null : index)}><span>{question}</span><i>{active === index ? '−' : '+'}</i></button>
@@ -204,6 +218,19 @@ export function FAQSection({ copy }: Pick<SectionsProps, 'copy'>) {
       </div>
     </section>
   )
+}
+
+function getVehicleName(language: Language) {
+  const { brand, model, type } = siteConfig.vehicle
+  return language === 'es'
+    ? `${type.es} ${brand} ${model}`
+    : `${brand} ${model} ${type.en}`
+}
+
+function formatVehicleText(text: string, language: Language) {
+  return text
+    .replace(/\{\{vehicleName\}\}/g, getVehicleName(language))
+    .replace('{{capacity}}', String(siteConfig.vehicle.capacity))
 }
 
 export function Lightbox({ image, onClose, closeLabel }: { image: { src: string; alt: string } | null; onClose: () => void; closeLabel: string }) {

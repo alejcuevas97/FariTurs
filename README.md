@@ -52,9 +52,11 @@ Los datos comerciales principales están centralizados en `src/config/site.ts`:
 
 - Nombre: FariTurs
 - País: Cuba
-- Vehículo: Gacela Dongfeng
-- Capacidad: 10 pasajeros
+- Vehículo: minibús Dongfeng Yufeng V9+
+- Capacidad: hasta 10 pasajeros
 - WhatsApp: `+5354910187`
+
+La referencia visual aportada corresponde a un Dongfeng Yufeng V9+ operado por Transtur y observado por En ruta por Cuba en Holguín. La fotografía se usa únicamente como referencia visual del tipo de vehículo y no afirma que sea la unidad de FariTurs.
 
 ### Dominio público
 
@@ -112,7 +114,7 @@ El mensaje se construye automáticamente en español o inglés según el idioma 
 
 Las fotografías de destinos proceden de Wikimedia Commons. La información de autoría y licencia se conserva en `src/data/photos.ts`.
 
-El sitio no presenta fotografías de otro vehículo como si fueran de la Gacela Dongfeng. Cuando se dispongan de fotografías reales y verificadas del vehículo, pueden añadirse mediante los datos de `src/data/photos.ts`.
+El sitio presenta una fotografía de referencia de Transtur únicamente para identificar el tipo de Dongfeng Yufeng V9+. No se presenta como si fuera el vehículo de FariTurs.
 
 ## Arquitectura
 

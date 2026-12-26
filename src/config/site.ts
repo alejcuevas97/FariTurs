@@ -9,7 +9,11 @@ export const siteConfig = {
   languages: ['es', 'en'],
   vehicle: {
     brand: 'Dongfeng',
-    model: 'Gacela',
+    model: 'Yufeng V9+',
+    type: {
+      es: 'minibús',
+      en: 'minibus',
+    },
     capacity: 10,
   },
   contact: {

@@ -65,7 +65,7 @@ export default function App() {
           initialServiceIndex={planRequest.serviceIndex}
           requestRevision={planRequest.revision}
         />
-        <FAQSection copy={copy} />
+        <FAQSection copy={copy} language={language} />
       </main>
       <Footer copy={copy} />
       {!bookingVisible && <a className="floating-whatsapp" href={siteConfig.contact.whatsappUrl} target="_blank" rel="noreferrer" aria-label={copy.common.whatsapp}>
